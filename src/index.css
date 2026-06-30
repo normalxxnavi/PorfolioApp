@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===== Tema estilo Cyberpunk 2077 (rojo + amarillo neón) ===== */
+:root {
+  --radius: 0.5rem;
+
+  /* Modo claro: superficies blancas / grises, acento rojo cyberpunk */
+  --background: hsl(0 0% 97.6%);
+  --foreground: hsl(220 13% 12%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(220 13% 12%);
+
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(220 13% 12%);
+
+  /* Rojo de acento (primario) y amarillo cyberpunk (--cyber) */
+  --primary: hsl(346 95% 48%);
+  --primary-foreground: hsl(0 0% 100%);
+  --cyber: hsl(48 98% 50%);
+
+  --secondary: hsl(220 14% 94%);
+  --secondary-foreground: hsl(220 13% 18%);
+
+  --muted: hsl(220 14% 94%);
+  --muted-foreground: hsl(220 9% 42%);
+
+  --accent: hsl(346 100% 96%);
+  --accent-foreground: hsl(346 80% 38%);
+
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(220 13% 88%);
+  --input: hsl(220 13% 88%);
+  --ring: hsl(346 95% 48%);
+}
+
+.dark {
+  /* Modo oscuro: grises profundos, acento rojo más brillante */
+  --background: hsl(0 0% 9%);
+  --foreground: hsl(0 0% 96%);
+
+  --card: hsl(0 0% 14%);
+  --card-foreground: hsl(0 0% 96%);
+
+  --popover: hsl(0 0% 14%);
+  --popover-foreground: hsl(0 0% 96%);
+
+  /* Rojo neón cyberpunk + amarillo */
+  --primary: hsl(348 100% 60%);
+  --primary-foreground: hsl(0 0% 100%);
+  --cyber: hsl(52 100% 55%);
+
+  --secondary: hsl(0 0% 19%);
+  --secondary-foreground: hsl(0 0% 96%);
+
+  --muted: hsl(0 0% 19%);
+  --muted-foreground: hsl(0 0% 64%);
+
+  --accent: hsl(346 55% 22%);
+  --accent-foreground: hsl(348 100% 82%);
+
+  --destructive: hsl(0 72% 55%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(0 0% 22%);
+  --input: hsl(0 0% 22%);
+  --ring: hsl(348 100% 60%);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cyber: var(--cyber);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Segoe UI', system-ui, Roboto, sans-serif;
+}
+
+/* Marquee horizontal infinito (sección Skills) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+
+.animate-marquee-reverse {
+  animation: marquee 40s linear infinite reverse;
+  width: max-content;
+}
+
+.marquee-group:hover .animate-marquee,
+.marquee-group:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
